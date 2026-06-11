@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <General>
+        <Sensor>/home/developer/Projects/CommonLibs/17-AtSensor/SpinAtSensor/sensor_file_example.xml</Sensor>
+    </General>
+	<Log level="7" lazy_size="1">
+		<Log_Path>/home/developer/Projects/tmp/</Log_Path>
+		<File level="4" general_name="">
+        <Daily active="1" older="7"></Daily>
+		</File>
+		<Console active="1" level="5"></Console>
+		<Callback active="1" level="4"></Callback>
+		<Socket active="0" level="2"></Socket>
+		<Interface active="0" view_length="100"></Interface>
+        <Time_Resolution>ms</Time_Resolution>
+	</Log>
+</Configuration>

@@ -1,0 +1,78 @@
+/* 
+RemoteInterface.css
+05/07/2019
+Miguel Queiruga Portela
+-----------------------
+Definición de estilos general
+*/
+
+@font-face {
+    font-family: 'Futura Light BT';
+    src: url('./fonts/Futura Light BT.ttf')  format('truetype'); /* Safari, Android, iOS */
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url('./fonts/Roboto-Regular.ttf')  format('truetype'); /* Safari, Android, iOS */
+}
+
+  
+html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto" !important;}
+/* .modebar{z-index:-1 !important} /*por ahora para que no moleste la barrita superior derecha en los plotly...*/
+
+html,
+body {
+    height: 100%;
+    position: relative;
+}
+#RemoteInterface {
+    min-height: 100%; /* originalmente 100vh */
+    overflow: hidden;
+    display: block;
+    position: relative;
+    padding-bottom: 50px; /* altura del footer */
+}
+#footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+
+/* en el caso de que no haya HTML */
+.container {
+    height: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+.container .box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.container .contenido-interfaz {
+    flex: 1;
+}
+
+.noSelection {
+    /* no select */
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+     -khtml-user-select: none; /* Konqueror HTML */
+       -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* Internet Explorer/Edge */
+            user-select: none; /* Non-prefixed version, currently
+                                  supported by Chrome and Opera */
+}
+
+
+/* parpadeo de los defectos */
+@keyframes blink {
+    from {
+       opacity: 1;
+    }
+    to {
+       opacity: 1.0;
+    }
+  }

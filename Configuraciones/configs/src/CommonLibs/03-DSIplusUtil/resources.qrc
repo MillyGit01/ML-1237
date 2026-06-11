@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/images">
+        <file alias="error">images/error.png</file>
+        <file alias="logs">images/logs.png</file>
+        <file alias="warning">images/warnings.png</file>
+        <file alias="errordisable">images/errordisable.png</file>
+        <file alias="logdisable">images/logdisable.png</file>
+        <file alias="warningsdisable">images/warnigdisable.png</file>
+    </qresource>
+</RCC>

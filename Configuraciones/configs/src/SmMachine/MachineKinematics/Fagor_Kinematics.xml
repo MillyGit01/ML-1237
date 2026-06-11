@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SmKinematics>
+    
+    <SmNode name="World">
+        <SmNode name="Machine">
+            <Tx name = "txcalib1"> 388 </Tx>
+            <Tz name = "tzcalib2"> 4 </Tz>
+            <SmNode name="F">
+                <Tx name="translationX"  relativeMin= "0" relativeMax= "500"> 0 </Tx>
+                <Tz name="translationZ">0</Tz>
+                <SmNode name= "UpperSensor"/>
+                <SmNode name= "LowerSensorOrigin">
+                    <Tx>150</Tx>
+                    <Tz>-150</Tz>
+                    <Ry name = "sensorAngleCalib"> 225 </Ry>
+                    <SmNode name = "LowerSensor">
+                        <Tx name="translationS"></Tx>
+                    </SmNode>
+                </SmNode>
+            </SmNode>
+        </SmNode>
+    </SmNode>
+    
+    
+    <SmNodeLink source="UpperSensor"   name = "UpperSensorLink" attachSensor="1" />
+    <SmNodeLink source="LowerSensor"   name = "LowerSensorLink" attachSensor="2" />
+    
+    <SmTransformLink source= "translationX" name = "MotorXLink" attachMotor="1"/>
+    <SmTransformLink source= "translationZ" name = "MotorYLink" attachMotor="2"/>
+    <SmTransformLink source= "translationS" name = "MotorZLink" attachMotor="3"/>
+    
+    <SmTransformLink source= "txcalib1" name = "calibration1"/>
+    <SmTransformLink source= "tzcalib2" name = "calibration2"/>
+    <SmTransformLink source= "sensorAngleCalib" name = "calibration3"/>
+    
+    
+</SmKinematics>
+

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <General>
+	    <NissanCorePath>/usr/local/lib/dsi/nissan/NissanCore</NissanCorePath>
+		<Station1Config>/opt/dsi/configs/L1237/station1_app_config.xml</Station1Config>
+		<Station2Config>/opt/dsi/configs/L1237/station2_app_config.xml</Station2Config>
+		</General>
+    	<Log level="7" lazy_size="1">
+		<Log_Path>/opt/dsi/tmp/logs/remote/</Log_Path>
+		<File level="7" general_name="">
+        <Daily active="1" older="25"></Daily>
+		</File>
+		<Console active="1" level="7"></Console>
+		<Callback active="1" level="7"></Callback>
+		<Socket active="0" level="7"></Socket>
+		<Interface active="0" view_length="100"></Interface>
+        <Time_Resolution>ms</Time_Resolution>
+	</Log>
+	<DSIremoteInterface version='0.5' name='RemoteInterfaceDiscos'>
+	    <Server>
+		    <SocketPort>4000</SocketPort>
+			<WebPort>8080</WebPort>
+			<ServerAddress>0.0.0.0</ServerAddress>
+			<MaxSessions>5</MaxSessions>
+			            <CertificatePath>/opt/dsi/config/configuration_interface/ssl/server.crt</CertificatePath>
+						<PrivateKeyPath>/opt/dsi/config/configuration_interface/ssl/server.key</PrivateKeyPath>
+						<SqliteDatabasePath>/opt/dsi/db/nissan.sqlite</SqliteDatabasePath>
+		</Server>
+		<PassFilename>/opt/dsi/configs/configuration_interface/passfilename.ri</PassFilename>
+		<Docs>
+            <WebDocsPath>/opt/dsi/web/</WebDocsPath>
+			<ConfigPath>/opt/dsi/configs/configuration_interface/ric/</ConfigPath>
+			<ConfigName>graphs_configs.ric</ConfigName>
+		</Docs>
+		<Data>
+		    <!--Señales independientes-->
+			<XSignal id='part_id' name='Id' units='-'/>
+			<XSignal id='defecto_numero' name='Defecto' units='-'/>
+			<XSignal id='medida_nombre' name='Medida' units='-'/>
+			<XSignal id='defecto_numero_patron' name='Defecto' units='-'/>
+			<!--Señales independientes histórico-->
+			<XSignal id='part_id_hist' name='Id' units='-'/>
+			<XSignal id='defecto_numero_hist' name='Defecto' units='-'/>
+			<XSignal id='medida_nombre_hist' name='Medida' units='-'/>
+			<XSignal id='part_patron_id_hist' name='Id' units='-'/>
+			<XSignal id='defecto_numero_patron_hist' name='Defecto' units='-'/>
+			<!-- Señal independiente lote -->
+			<XSignal id='lote_id' name='Id' units='-'/>
+
+
+            <!--Símbolos: ver "simbolos cotas.txt" -->
+			<!--Señales dependientes-->
+			<YSignal id='part_numero' name='Disco' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='part_datetime' name='Hora' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='part_referencia' name='Referencia' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='part_resultado' name='Resultado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='part_repetido' name='Repetido' units='-' scale_range='[0, 0]' range='[0, 0]' nominal='0'/>
+			<YSignal id='part_abortado' name='Abortado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal='0'/>
+			<YSignal id='defecto_tipo' name='Tipo' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_zona' name='Localización' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_diametro' name='Diámetro' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_profundidad' name='Profundidad' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_resultado' name='Resultado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_tol_inferior' name='Tolerancia Inferior' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_tol_superior' name='Tolerancia Superior' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_nominal' name='Nominal' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_valor' name='Valor' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_resultado' name='Resultado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<!--Patrón-->
+			<YSignal id='defecto_tipo_patron' name='Tipo' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_zona_patron' name='Localización' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_diametro_patron' name='Diámetro' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_profundidad_patron' name='Profundidad' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_resultado_patron' name='Resultado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_marcado_patron' name='Marcado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_patron_id_patron' name='IdPatrón' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<!-- Señales dependientes histórico -->
+			<YSignal id='part_numero_hist' name='Disco' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='part_datetime_hist' name='Hora' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='part_referencia_hist' name='Referencia' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='part_resultado_hist' name='Resultado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='part_repetido_hist' name='Repetido' units='-' scale_range='[0, 0]' range='[0, 0]' nominal='0'/>
+			<YSignal id='part_abortado_hist' name='Abortado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal='0'/>
+			<YSignal id='defecto_tipo_hist' name='Tipo' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_zona_hist' name='Localización' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_diametro_hist' name='Diámetro' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_profundidad_hist' name='Profundidad' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_resultado_hist' name='Resultado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_tol_inferior_hist' name='Tolerancia Inferior' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_tol_superior_hist' name='Tolerancia Superior' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_nominal_hist' name='Nominal' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_valor_hist' name='Valor' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='medida_resultado_hist' name='Resultado' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<!--Patrón-->
+			<YSignal id='part_patron_datetime_hist' name='Hora' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='part_patron_description_hist' name='Descripción' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_tipo_patron_hist' name='Tipo' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_zona_patron_hist' name='Localización' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_diametro_patron_hist' name='Diámetro' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_profundidad_patron_hist' name='Profundidad' units='mm' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='defecto_resultado_patron_hist' name='Resultado' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<!-- Señales dependientes lote -->
+			<YSignal id='lote_nombre' name='Nombre' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='lote_fecha_inicio' name='Fecha Inicio' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+			<YSignal id='lote_fecha_fin' name='Fecha Fin' units='-' scale_range='[0, 0]' range='[0, 0]' nominal="0"/>
+		</Data>
+
+        <Parts>
+		</Parts>
+
+        <!--Tablas interactivas: si se selecciona una fila en la tabla, se manda un comando con el valor de la variable independiente-->
+		<InteractiveTables>
+		    <InteractiveTable id="tabladiscos" command="comandoDisco"/>
+			<InteractiveTable id="tabladiscoshist" command="comandoDiscoHist"/>
+			<InteractiveTable id="tablaloteshist" command="comandoLoteHist"/>
+			<InteractiveTable id="tabladiscospatronhist" command="comandoDiscoPatronHist"/>
+		</InteractiveTables>
+
+        <Widgets>
+		    <!--Widgets permitidos por servidor-->
+			<Input id="inputLote" enabled="true" onchangesend="false" type="text" command="comandoLote"/>
+			<Button id="botonEnviar" enabled="true" onclicksend="" onreleasesend="comandoLote" critic="true"/>
+			<Button id="botonContinuarLoteAnterior" enabled="true" onclicksend="" onreleasesend="comandoContinuarLoteAnterior" critic="true"/>
+
+            <!-- Inputs de número de discos para la producción del día -->
+			<Input id="input_discos_ok" enabled="false" onchangesend="false" type="text" command=""/>
+			<Input id="input_discos_nok" enabled="false" onchangesend="false" type="text" command=""/>
+			<Input id="input_discos_inspeccionados" enabled="false" onchangesend="false" type="text" command=""/>
+			<Input id="input_discos_abortados" enabled="false" onchangesend="false" type="text" command=""/>
+
+
+            <!-- Zonas de Escaneo -->
+			            <CheckBox id="checkBoxDiametroExterno" enabled="true" onchangesend="false" command="enabledDiametroExterno" checked="false"/>
+			<CheckBox id="checkBoxPistaSuperior" enabled="true" onchangesend="false" command="enabledPistaSuperior" checked="false"/>
+			            <CheckBox id="checkBoxJudder" enabled="true" onchangesend="false" command="enabledJudder" checked="false"/>
+						<CheckBox id="checkBoxExteriorSombrero" enabled="true" onchangesend="false" command="enabledExteriorSombrero" checked="false"/>
+						<CheckBox id="checkBoxCaraAmarreRueda" enabled="true" onchangesend="false" command="enabledCaraAmarreRueda" checked="false"/>
+						<CheckBox id="checkBoxDiametroEncaste" enabled="true" onchangesend="false" command="enabledDiametroEncaste" checked="false"/>
+			<CheckBox id="checkBoxPistaInferior" enabled="true" onchangesend="false" command="enabledPistaInferior" checked="false"/>
+			            <CheckBox id="checkBoxDiametroInteriorSombrero" enabled="true" onchangesend="false" command="enabledDiametroInteriorSombrero" checked="false"/>
+						<CheckBox id="checkBoxDiametroInteriorPista" enabled="true" onchangesend="false" command="enabledDiametroInteriorPista" checked="false"/>
+						<CheckBox id="checkBoxBruto" enabled="true" onchangesend="false" command="enabledBruto" checked="false"/>
+						<CheckBox id="checkBoxCaraAmarreCubo" enabled="true" onchangesend="false" command="enabledCaraAmarreCubo" checked="false"/>
+
+                        <Input id="inputDiametroExterno_diameter" enabled="true" onchangesend="false" type="real" command="diameterDiametroExterno"/>
+			<Input id="inputPistaSuperior_diameter" enabled="true" onchangesend="false" type="real" command="diameterPistaSuperior"/>
+			            <Input id="inputJudder_diameter" enabled="true" onchangesend="false" type="real" command="diameterJudder"/>
+						<Input id="inputExteriorSombrero_diameter" enabled="true" onchangesend="false" type="real" command="diameterExteriorSombrero"/>
+						<Input id="inputCaraAmarreRueda_diameter" enabled="true" onchangesend="false" type="real" command="diameterCaraAmarreRueda"/>
+						<Input id="inputDiametroEncaste_diameter" enabled="true" onchangesend="false" type="real" command="diameterDiametroEncaste"/>
+			<Input id="inputPistaInferior_diameter" enabled="true" onchangesend="false" type="real" command="diameterPistaInferior"/>
+			            <Input id="inputDiametroInteriorSombrero_diameter" enabled="true" onchangesend="false" type="real" command="diameterDiametroInteriorSombrero"/>
+						<Input id="inputDiametroInteriorPista_diameter" enabled="true" onchangesend="false" type="real" command="diameterDiametroInteriorPista"/>
+						<Input id="inputBruto_diameter" enabled="true" onchangesend="false" type="real" command="diameterBruto"/>
+						<Input id="inputCaraAmarreCubo_diameter" enabled="true" onchangesend="false" type="real" command="diameterCaraAmarreCubo"/>
+
+                        <Input id="inputDiametroExterno_depth" enabled="true" onchangesend="false" type="real" command="depthDiametroExterno"/>
+						<Input id="inputPistaSuperior_depth" enabled="true" onchangesend="false" type="real" command="depthPistaSuperior"/>
+						<Input id="inputJudder_depth" enabled="true" onchangesend="false" type="real" command="depthJudder"/>
+						<Input id="inputExteriorSombrero_depth" enabled="true" onchangesend="false" type="real" command="depthExteriorSombrero"/>
+						<Input id="inputCaraAmarreRueda_depth" enabled="true" onchangesend="false" type="real" command="depthCaraAmarreRueda"/>
+						<Input id="inputDiametroEncaste_depth" enabled="true" onchangesend="false" type="real" command="depthDiametroEncaste"/>
+						<Input id="inputPistaInferior_depth" enabled="true" onchangesend="false" type="real" command="depthPistaInferior"/>
+						<Input id="inputDiametroInteriorSombrero_depth" enabled="true" onchangesend="false" type="real" command="depthDiametroInteriorSombrero"/>
+						<Input id="inputDiametroInteriorPista_depth" enabled="true" onchangesend="false" type="real" command="depthDiametroInteriorPista"/>
+						<Input id="inputBruto_depth" enabled="true" onchangesend="false" type="real" command="depthBruto"/>
+						<Input id="inputCaraAmarreCubo_depth" enabled="true" onchangesend="false" type="real" command="depthCaraAmarreCubo"/>
+
+
+
+            <Button id="botonActualizar" enabled="true" onclicksend="" onreleasesend="comandoActualizarZonasEscaneo,
+			                                                                                      enabledDiametroExterno, enabledPistaSuperior, enabledJudder, enabledExteriorSombrero, enabledCaraAmarreRueda, enabledDiametroEncaste, enabledPistaInferior, enabledDiametroInteriorSombrero, enabledDiametroInteriorPista, enabledBruto, enabledCaraAmarreCubo,
+																								  diameterDiametroExterno, diameterPistaSuperior, diameterJudder, diameterExteriorSombrero, diameterCaraAmarreRueda, diameterDiametroEncaste, diameterPistaInferior, diameterDiametroInteriorSombrero, diameterDiametroInteriorPista, diameterBruto, diameterCaraAmarreCubo,
+																								  depthDiametroExterno, depthPistaSuperior, depthJudder, depthExteriorSombrero, depthCaraAmarreRueda, depthDiametroEncaste, depthPistaInferior, depthDiametroInteriorSombrero, depthDiametroInteriorPista, depthBruto, depthCaraAmarreCubo" critic="true"/>
+			<Button id="botonDescartarCambios" enabled="true" onclicksend="" onreleasesend="comandoDescartarCambios" critic="false"/>
+   			<Button id="botonMatarCore" enabled="true" onclicksend="" onreleasesend="comandoMatarCore" critic="true"/>
+
+		</Widgets>
+
+    </DSIremoteInterface>
+
+</Configuration>

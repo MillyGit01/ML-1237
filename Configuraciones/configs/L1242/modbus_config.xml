@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModbusMasterClient>
+    <Gateway>
+        <Type>TCP</Type>
+        <TcpIp>192.168.0.254</TcpIp>
+        <TcpPort>502</TcpPort>
+        <SerialPort>tyyUSB0</SerialPort>
+        <SerialBaudrate>115200</SerialBaudrate>
+        <SerialDataBits>8</SerialDataBits>
+        <SerialStopBits>1</SerialStopBits>
+    </Gateway>
+    <ReadScan enable = "true" ms="50"/>
+    <ServerAddress>1</ServerAddress>
+    <ResponseTimeout_ms>10</ResponseTimeout_ms>
+    <NumberOfRetries>3</NumberOfRetries>
+    <Registers>
+        <Coils start_address="0" registers_count ="1"/>
+        <DiscreteInputs start_address="0" registers_count ="1"/>
+        <InputRegisters start_address="0" registers_count ="25"/>
+        <HoldingRegisters start_address="0" registers_count ="56"/>
+    </Registers>
+</ModbusMasterClient>

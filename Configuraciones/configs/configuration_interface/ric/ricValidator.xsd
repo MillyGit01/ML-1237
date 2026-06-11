@@ -1,0 +1,405 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+targetNamespace="https://www.cinsystems.es"
+xmlns="https://www.cinsystems.es"
+elementFormDefault="qualified">
+
+<xs:element name="DSIremoteInterfaceClient">
+	<xs:complexType>
+		<xs:sequence>
+			<xs:element name="HTML" minOccurs="0" maxOccurs="1"/><!--ojo: no se comprueba el interior de esta etiqueta HTML-->
+
+			<xs:element name="Header" minOccurs="0" maxOccurs="1">
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:string">
+						  <xs:attribute name="clientLogo" type="xs:string" use="required"/>
+							<xs:attribute name="cinLogo" type="xs:string" use="required"/>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+
+			<xs:element name="BackgroundImage" minOccurs="0" maxOccurs="1">
+				<xs:complexType>
+					  <xs:attribute name="path" type="xs:string" use="required"/>
+						<xs:attribute name="mosaic" type="trueFalse" use="required"/>
+				</xs:complexType>
+			</xs:element>
+
+			<xs:element name="Sheet" minOccurs="1" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+					<!--
+					El orden de las etiquetas Graph, GraphXY, Table... en realidad no importa dentro de la etiqueta Sheet.
+					Si se intenta validar un archivo .ric mediante este ricValidator.xsd, surgirá un error si no se respeta el orden aquí dispuesto.
+					Pero eso no significa que el .ric esté mal.
+					-->
+						<xs:element name="Graph" minOccurs="0" maxOccurs="unbounded"><!--GRAPH-->
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="YAxis1" type="yAxis" minOccurs="1"/>
+									<xs:element name="YAxis2" type="yAxis" minOccurs="0"/>
+									<xs:element name="YAxis3" type="yAxis" minOccurs="0"/>
+									<xs:element name="YAxis4" type="yAxis" minOccurs="0"/>
+								</xs:sequence>
+								<xs:attribute name="name" type="xs:string" use="required"/>
+								<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="rolling" type="trueFalse" use="required"/>
+								<xs:attribute name="length" type="xs:integer" use="required"/>
+							</xs:complexType>
+						</xs:element><!--FIN DE GRAPH-->
+
+
+						<xs:element name="GraphXY" minOccurs="0" maxOccurs="unbounded"> <!--GRAPH XY-->
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="LineXY" minOccurs="1" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="polar" type="trueFalse" use="required"/>
+											<xs:attribute name="color" type="color" use="optional"/>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+
+								<xs:attribute name="name" type="xs:string" use="required"/>
+								<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="rolling" type="trueFalse" use="required"/>
+								<xs:attribute name="length" type="xs:integer" use="required"/>
+								<xs:attribute name="squareGrid" type="trueFalse" use="required"/>
+
+							</xs:complexType>
+						</xs:element> <!-- FIN DE GRAPH XY-->
+
+						<xs:element name="Table" minOccurs="0" maxOccurs="unbounded"> <!--TABLE-->
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="ColumnIndex" minOccurs="1" maxOccurs="1">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="xId" type="xs:string" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="ColumnData" minOccurs="1" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="yId" type="xs:string" use="required"/>
+											<xs:attribute name="colorInrange" type="color" use="optional"/>
+											<xs:attribute name="colorOutrange" type="color" use="optional"/>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+
+								<xs:attribute name="name" type="xs:string" use="required"/>
+								<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="rolling" type="trueFalse" use="required"/>
+								<xs:attribute name="length" type="xs:integer" use="required"/>
+								<xs:attribute name="transpose" type="trueFalse" use="required"/>
+								<xs:attribute name="lifo" type="trueFalse" use="required"/>
+
+							</xs:complexType>
+						</xs:element> <!--FIN DE TABLE-->
+
+						<xs:element name="TableXY" minOccurs="0" maxOccurs="unbounded"> <!--TABLE XY-->
+							<xs:complexType>
+								<xs:attribute name="name" type="xs:string" use="required"/>
+								<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="rolling" type="trueFalse" use="required"/>
+								<xs:attribute name="length" type="xs:integer" use="required"/>
+								<xs:attribute name="transpose" type="trueFalse" use="required"/>
+								<xs:attribute name="lifo" type="trueFalse" use="required"/>
+								<xs:attribute name="signalId" type="xs:string" use="required"/>
+								<xs:attribute name="decimals" type="xs:integer" use="required"/>
+								<xs:attribute name="polar" type="trueFalse" use="required"/>
+								<xs:attribute name="colorInrange" type="color" use="optional"/>
+								<xs:attribute name="colorOutrange" type="color" use="optional"/>
+							</xs:complexType>
+						</xs:element> <!--FIN DE TABLE XY-->
+
+						<xs:element name="Schema" minOccurs="0" maxOccurs="unbounded"> <!--SCHEMA-->
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Data" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="angle" type="xs:integer" use="optional"/>
+											<xs:attribute name="colorInrange" type="color" use="optional"/>
+											<xs:attribute name="colorOutrange" type="color" use="optional"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="TextData" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="Text" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="angle" type="xs:integer" use="optional"/>
+											<xs:attribute name="value" type="xs:string" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="ProgressBar" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="angle" type="xs:integer" use="optional"/>
+											<xs:attribute name="max" type="xs:decimal" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="Button" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="onclicksend" type="commands" use="required"/>
+											<xs:attribute name="onreleasesend" type="commands" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="ButtonImg" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="onclicksend" type="commands" use="required"/>
+											<xs:attribute name="onreleasesend" type="commands" use="required"/>
+											<xs:attribute name="img_released" type="xs:string" use="required"/>
+											<xs:attribute name="img_pressed" type="xs:string" use="required"/>
+											<xs:attribute name="img_disabled" type="xs:string" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="ComboBox" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="onchangesend" type="trueFalse" use="required"/>
+											<xs:attribute name="command" type="command" use="required"/>
+											<xs:attribute name="values" type="javaScriptArrayValues" use="required"/>
+											<xs:attribute name="valuesNames" type="javaScriptArrayValues" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="Input" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="onchangesend" type="trueFalse" use="required"/>
+											<xs:attribute name="type" type="inputType" use="required"/>
+											<xs:attribute name="command" type="command" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="SpinBox" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="onchangesend" type="trueFalse" use="required"/>
+											<xs:attribute name="command" type="command" use="required"/>
+											<xs:attribute name="range" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="step" type="xs:decimal" use="required"/>
+											<xs:attribute name="initialValue" type="xs:decimal" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="Slider" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="orientation" type="orientation" use="required"/>
+											<xs:attribute name="onchangesend" type="trueFalse" use="required"/>
+											<xs:attribute name="onreleasesend" type="trueFalse" use="required"/>
+											<xs:attribute name="command" type="command" use="required"/>
+											<xs:attribute name="range" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="step" type="xs:decimal" use="required"/>
+											<xs:attribute name="initialValue" type="xs:decimal" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="CheckBox" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="onchangesend" type="trueFalse" use="required"/>
+											<xs:attribute name="command" type="command" use="required"/>
+											<xs:attribute name="checked" type="trueFalse" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="RadioButtons" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="onchangesend" type="trueFalse" use="required"/>
+											<xs:attribute name="command" type="command" use="required"/>
+											<xs:attribute name="values" type="javaScriptArrayValues" use="required"/>
+											<xs:attribute name="valuesNames" type="javaScriptArrayValues" use="required"/>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="Joystick" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="name" type="xs:string" use="required"/>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+											<xs:attribute name="width" type="xs:decimal" use="required"/>
+											<xs:attribute name="square" type="trueFalse" use="required"/>
+											<xs:attribute name="commandX" type="command" use="required"/>
+											<xs:attribute name="commandY" type="command" use="required"/>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+								<xs:attribute name="name" type="xs:string" use="required"/>
+								<xs:attribute name="displayName" type="trueFalse" use="optional"/>
+								<xs:attribute name="draw" type="xs:string" use="optional"/>
+								<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="width" type="xs:decimal" use="required"/>
+								<xs:attribute name="maxHeight" type="xs:decimal" use="required"/>
+							</xs:complexType>
+						</xs:element> <!--FIN DE SCHEMA-->
+
+						<xs:element name="Log" minOccurs="0" maxOccurs="unbounded"> <!--LOG-->
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Register" minOccurs="1" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:attribute name="id" type="xs:string" use="required"/>
+											<xs:attribute name="type" type="logType" use="required"/>
+											<xs:attribute name="showDialog" type="trueFalse" use="required"/>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+								<xs:attribute name="name" type="xs:string" use="required"/>
+								<xs:attribute name="length" type="xs:integer" use="required"/>
+								<xs:attribute name="position" type="javaScriptArray2Numbers" use="required"/>
+								<xs:attribute name="size" type="javaScriptArray2Numbers" use="required"/>
+							</xs:complexType>
+						</xs:element> <!--FIN DE LOG-->
+
+					</xs:sequence>
+					<xs:attribute name="name" type="xs:string" use="required"/>
+				</xs:complexType>
+			</xs:element>
+ 
+    </xs:sequence>
+  </xs:complexType>
+</xs:element>
+
+<!--/////////////////TIPOS/////////////////-->
+<xs:simpleType name="javaScriptArray2Numbers">
+	<xs:restriction base="xs:string">
+		<!--[10, 30] (permite numeros decimales y negativos)-->
+		<xs:pattern value="\[(\s*-?\d+(\.\d+)?\s*,\s*){1}(\s*-?\d+(\.\d+)?\s*(,\s*)?)\]"/>
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="javaScriptArrayValues">
+	<xs:restriction base="xs:string">
+		<!--['value1', 'value2', 'value3']-->
+		<xs:pattern value="\[(\s*'[^'\t\n\r]*'\s*,\s*)*(\s*'[^'\t\n\r]*'\s*(,\s*)?)\]"/>
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="trueFalse">
+	<xs:restriction base="xs:string">
+		<xs:pattern value="[Tt][Rr][Uu][Ee]"/><!--true-->
+		<xs:pattern value="[Ff][Aa][Ll][Ss][Ee]"/><!--false-->
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="command">
+	<!--comando-->
+	<xs:restriction base="xs:string">
+		<xs:pattern value="\s*\w*\s*"/>
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="commands">
+	<!--comando1, comando2, comando3, comando4-->
+	<xs:restriction base="xs:string">
+		<xs:pattern value="^(\s*\w+(\s*,\s*\w*)*)?"/>
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="color">
+	<!--#eee, #00ff00, #00ff00aa-->
+	<!--0xeee, 0x00ff00, 0x00ff00aa-->
+	<!--rgb(255, 0, 0)-->
+	<!--rgba(0, 255, 0, 0.5)-->
+	<xs:restriction base="xs:string">
+		<xs:pattern value=""/>
+		<xs:pattern value="null"/>
+		<xs:pattern value="#(([A-Fa-f0-9]{3}$)|([A-Fa-f0-9]{6}$)|([A-Fa-f0-9]{8}$))"/>
+		<xs:pattern value="0[xX](([A-Fa-f0-9]{3}$)|([A-Fa-f0-9]{6}$)|([A-Fa-f0-9]{8}$))"/>
+		<xs:pattern value="rgb\((\s*\d{1,3}),\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)"/>
+		<xs:pattern value="rgba\((\s*\d{1,3}),\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*[01](\.\d*)?\s*\)"/>
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="lineType">
+	<xs:restriction base="xs:string">
+		<xs:pattern value="[Ll][Ii][Nn][Ee]"/><!--line-->
+		<xs:pattern value="[Bb][Aa][Rr]"/><!--bar-->
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="inputType">
+	<xs:restriction base="xs:string">
+		<xs:pattern value="[Tt][Ee][Xx][Tt]"/><!--text-->
+		<xs:pattern value="[Ii][Nn][Tt]"/><!--int-->
+		<xs:pattern value="[Uu][Ii][Nn][Tt]"/><!--uint-->
+		<xs:pattern value="[Rr][Ee][Aa][Ll]"/><!--real-->
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="logType">
+	<xs:restriction base="xs:string">
+		<xs:pattern value="[Ss][Tt][Aa][Tt][Uu][Ss]"/><!--status-->
+		<xs:pattern value="[Ww][Aa][Rr][Nn][Ii][Nn][Gg]"/><!--warning-->
+		<xs:pattern value="[Ee][Rr][Rr][Oo][Rr]"/><!--error-->
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="orientation">
+	<xs:restriction base="xs:string">
+		<xs:pattern value="[Hh][Oo][Rr][Ii][Zz][Oo][Nn][Tt][Aa][Ll]"/><!--horizontal-->
+		<xs:pattern value="[Vv][Ee][Rr][Tt][Ii][Cc][Aa][Ll]"/><!--vertical-->
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:complexType name="yAxis">
+	<xs:sequence>
+		<xs:element name="Line" minOccurs="1">
+			<xs:complexType>
+				<xs:attribute name="name" type="xs:string" use="required"/>
+				<xs:attribute name="xId" type="xs:string" use="required"/>
+				<xs:attribute name="yId" type="xs:string" use="required"/>
+				<xs:attribute name="type" type="lineType" use="required"/>
+				<xs:attribute name="color" type="color" use="optional"/>
+			</xs:complexType>
+		</xs:element>
+	</xs:sequence>
+</xs:complexType>
+
+</xs:schema> 

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MachineConfig name="station1" path="/opt/dsi/configs/L1242/station1/">
+    <ScriptsFolder>/opt/dsi/scripts/L1242/station1</ScriptsFolder>
+    <MotorsConfig>motor_config/station_1_motors_config.xml</MotorsConfig>
+    <Sensor>station1_sensor_config.xml</Sensor>
+    <Kinematics>station1_kinematics_config.xml</Kinematics>
+    <ThreadSleep>10</ThreadSleep>
+    <ModbusCommunication file ="station1_modbus_config.xml">
+        
+        <ToPlcRegister name="TURN_VALUE" register="42"/>
+        <ToPlcRegister name="CALCULATED_DISC" register="46"/>
+        <ToPlcRegister name="RESULT" register="48"/>
+        <ToPlcRegister name="ERROR" register="44"/>
+        <ToPlcRegister name="LIFE_BIT" register="40"/>
+        <ToPlcRegister name="TURNS_COUNT" register="52"/>
+        <ToPlcRegister name="MACHINE_STARTED" register="54"/>
+        
+        <ToPlcBit name="ALARM" register="0" bit="8"/>
+        <ToPlcBit name="GO" register="0" bit ="9"/>
+        <ToPlcBit name="TURN" register="0" bit ="10"/>
+        <ToPlcBit name="MEASURING" register="0" bit ="11"/>
+        <ToPlcBit name="FINISHED" register="0" bit ="12"/>
+        <ToPlcBit name="RESET" register="0" bit ="14"/>
+        
+        <FromPlcRegister name="ID_DISC" register="18"/>
+        <FromPlcRegister name="DISC_TYPE" register="17"/>
+        <FromPlcRegister name="RESET_MACHINE_STARTED" register="22"/>
+        
+        <FromPlcBit name="BIT_FROM_PLC" register="0" bit="6"/>
+        <FromPlcBit name="ALARM" register="0" bit="8"/>
+        <FromPlcBit name="START" register="0" bit="9"/>
+        <FromPlcBit name="IN_POS" register="0" bit="10"/>
+        <FromPlcBit name="ACK_POS" register="0" bit="11"/>
+        <FromPlcBit name="CALCULATES_READ" register="0" bit="12"/> 
+        <FromPlcBit name="IS_REP" register="0" bit="13"/>
+        <FromPlcBit name="IS_PATTERN" register="0" bit="14"/>
+        <FromPlcBit name="ABORT_READ" register="0" bit="15"/>
+        
+    </ModbusCommunication>
+</MachineConfig>
+

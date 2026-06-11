@@ -1,0 +1,12 @@
+2021-01-12
+Diámetro Externo
+Pista Superior
+Judder
+Exterior Sombrero
+Cara Amarre Rueda
+Diámetro Encaste
+Pista Inferior
+Diámetro Interior Sombrero
+Diámetro Interior Pista
+Bruto
+Cara Amarre Cubo

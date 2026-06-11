@@ -1,0 +1,12 @@
+#ifndef SPINATSCAN_GLOBAL_H
+#define SPINATSCAN_GLOBAL_H
+
+#include <QtCore/qglobal.h>
+
+#if defined(SPINATSCAN_LIBRARY)
+#  define SPINATSCAN_EXPORT Q_DECL_EXPORT
+#else
+#  define SPINATSCAN_EXPORT Q_DECL_IMPORT
+#endif
+
+#endif // SPINATSCAN_GLOBAL_H

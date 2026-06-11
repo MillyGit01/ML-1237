@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <General>
+        <Plugin_Path>/home/developer/Projects/Config/libs/debug</Plugin_Path>
+        <PluginMeasurementsPath>/home/developer/Projects/Config/libs/measurements/debug/</PluginMeasurementsPath>
+        <TestName>Pruebas</TestName>
+        <ScriptsFolder>/home/developer/Projects/Config/data/scripts_reprocesar/</ScriptsFolder>
+        <ScansFolder>/home/developer/Projects/Config/data/Reprocesar/</ScansFolder>
+        <DataFolder>/home/developer/Projects/Config/data/Reprocesados/</DataFolder>
+    </General>
+	<Log level="7" lazy_size="1">
+		<Log_Path>/home/developer/Projects/Config/logs/</Log_Path>
+		<File level="4" general_name="">
+        <Daily active="1" older="7"></Daily>
+		</File>
+		<Console active="1" level="5"></Console>
+		<Callback active="1" level="4"></Callback>
+		<Socket active="0" level="2"></Socket>
+		<Interface active="0" view_length="100"></Interface>
+        <Time_Resolution>ms</Time_Resolution>
+	</Log>
+</Configuration>

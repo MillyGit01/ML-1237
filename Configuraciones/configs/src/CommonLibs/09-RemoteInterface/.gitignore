@@ -1,0 +1,5 @@
+debug_desktop/
+release_desktop/
+Makefile
+*.user*
+

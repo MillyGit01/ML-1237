@@ -1,0 +1,64 @@
+# Visual Studio local state
+.vs/
+*.suo
+*.wsuo
+*.user
+*.rsuser
+*.sln.docstates
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Bb]uilds/
+build-*/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ARM64/
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.idb
+*.ipch
+*.obj
+*.o
+*.lib
+*.exp
+*.tlog
+*.lastbuildstate
+*.pro.user*
+.qmake.stash
+moc_*
+qrc_*.cpp
+ui_*.h
+
+# Local caches and temporary files
+*.cache
+*.tmp
+*.temp
+*.log
+*.bak
+*.autosave
+.directory
+Thumbs.db
+.DS_Store
+
+# NuGet package cache/restored dependencies
+packages/
+
+# Nested repository histories are not part of this snapshot.
+**/.git/
+
+# Large local archive; keep outside GitHub unless Git LFS is configured.
+APP ONLINE/Recursos.rar
+
+# Secrets and private keys
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+!*.pub

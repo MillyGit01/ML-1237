@@ -1,0 +1,113 @@
+<DSIremoteInterfaceClient
+xmlns="https://www.cinsystems.es"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="https://www.cinsystems.es/xml ricValidator.xsd">
+	<Header clientLogo="/images/nissanLogo.png" cinLogo="/images/CIN icon.png">Visualizador de Defectos Discos</Header>
+	<BackgroundImage path="images/CIN background 10.png" mosaic="false"/>
+
+	<Sheet name="Visualización">
+	    <Schema id='pnanel1' name='Panel' displayName="true" position='[2.5, 2.5]' width='45' maxHeight="15">
+		    <Input name="Nuevo Lote" id="inputLote" position="[2,45]" size="[30, 39]"/>
+			<Button name="Iniciar Lote" id="botonEnviar" position="[33.5, 45]" size="[25, 39]"/>
+			<Button name="Continuar Con Lote Anterior" id="botonContinuarLoteAnterior" position="[60, 45]" size="[25, 39]"/>
+		</Schema>
+
+    <Schema id="schemaproduccion" name='Discos del día -' displayName="true" position='[48.5, 2.5]' width='50' maxHeight="15">
+	    <Input name="OK" id="input_discos_ok" position="[12., 50]" size="[15, 30]"/>
+		<Input name="NOK" id="input_discos_nok" position="[32.5, 50]" size="[15, 30]"/>
+		<Input name="Inspeccionados" id="input_discos_inspeccionados" position="[52.5, 50]" size="[15, 30]"/>
+		<Input name="Abortados" id="input_discos_abortados" position="[72.5, 50]" size="[15, 30]"/>
+	</Schema>
+
+        <Table id="tabladiscos" name="Discos" position="[2.5, 19]" size="[45, 80]" rolling="true" length="10000" transpose="false" lifo="true">
+		    <ColumnIndex name="Id" xId="part_id" hidden="true"/>
+			<ColumnData name="Disco" yId="part_numero"/>
+			<ColumnData name="Hora" yId="part_datetime"/>
+			<ColumnData name="Referencia" yId="part_referencia"/>
+			<ColumnData name="Resultado" yId="part_resultado"/>
+			<ColumnData name="Repetido" yId="part_repetido"/>
+			<ColumnData name="Abortado" yId="part_abortado"/>
+		</Table>
+
+        <Schema id='schema1' name='Defectos Disco #- (Pista Sup)' draw="images/nissan/img0.png" displayName="true" position='[48.5, 19]' width='24' maxHeight="31">
+                        <Image id='img0_CaraAmarreRueda' src='images/nissan/img0_CaraAmarreRueda.png'/>
+                        <Image id='img0_DiametroEncaste' src='images/nissan/img0_DiametroEncaste.png'/>
+                        <Image id='img0_DiametroExterno' src='images/nissan/img0_DiametroExterno.png'/>
+                        <Image id='img0_ExteriorSombrero' src='images/nissan/img0_ExteriorSombrero.png'/>
+                        <Image id='img0_Judder' src='images/nissan/img0_Judder.png'/>
+                        <Image id='img0_PistaSuperior' src='images/nissan/img0_PistaSuperior.png'/>
+		</Schema>
+
+        <Schema id='schema2' name='Defectos Disco #- (Pista Inf)' draw="images/nissan/img1.png" displayName="true" position='[74.5, 19]' width='24' maxHeight="31">
+                        <Image id='img1_Bruto' src='images/nissan/img1_Bruto.png'/>
+                        <Image id='img1_CaraAmarreCubo' src='images/nissan/img1_CaraAmarreCubo.png'/>
+                        <Image id='img1_DiametroEncaste' src='images/nissan/img1_DiametroEncaste.png'/>
+                        <Image id='img1_DiametroExterno' src='images/nissan/img1_DiametroExterno.png'/>
+                        <Image id='img1_DiametroInteriorPista' src='images/nissan/img1_DiametroInteriorPista.png'/>
+                        <Image id='img1_DiametroInteriorSombrero' src='images/nissan/img1_DiametroInteriorSombrero.png'/>
+                        <Image id='img1_PistaInferior' src='images/nissan/img1_PistaInferior.png'/>
+		</Schema>
+
+        <!--Schema id='schema3' name='Mediciones Disco #-' draw="images/nissan/img2.png" displayName="true" position='[52.5, 63.5]' width='45' maxHeight="30">
+		</Schema-->
+
+        <Table id="tabladefectos" name="Defectos Disco #" position="[48.5, 51.5]" size="[50, 47.5]" rolling="false" length="100" transpose="false" lifo="false">
+		    <ColumnIndex name="Defecto" xId="defecto_numero"/>
+			<ColumnData name="Tipo" yId="defecto_tipo"/>
+			<ColumnData name="Localización" yId="defecto_zona"/>
+			<ColumnData name="Diámetro" yId="defecto_diametro"/>
+			<ColumnData name="Profundidad" yId="defecto_profundidad"/>
+			<ColumnData name="Resultado" yId="defecto_resultado"/>
+		</Table>
+
+        <!--Table id="tablamedidas" name="Medidas Disco #" position="[52.5, 70]" size="[45, 27.5]" rolling="false" length="100" transpose="false" lifo="false">
+		    <ColumnIndex name="Medida" xId="medida_nombre"/>
+			<ColumnData name="Tolerancia Inferior" yId="medida_tol_inferior"/>
+			<ColumnData name="Tolerancia Superior" yId="medida_tol_superior"/>
+			<ColumnData name="Nominal" yId="medida_nominal"/>
+			<ColumnData name="Valor" yId="medida_valor"/>
+			<ColumnData name="Resultado" yId="medida_resultado"/>
+		</Table-->
+	</Sheet>
+	
+    <!--Sheet name="Defectos"></Sheet-->
+
+	<Sheet name="Patrón">
+                <Schema id='schemapatron' name='Disco Patrón' draw="images/nissan/patron_nissan/disco_patron.png" displayName="true" position='[2.5, 2.5]' width='50' maxHeight="95">
+                        <Image id='defecto_patron_0' src='images/nissan/patron_nissan/defecto_patron_0.png'/>
+                        <Image id='defecto_patron_1' src='images/nissan/patron_nissan/defecto_patron_1.png'/>
+                        <Image id='defecto_patron_2' src='images/nissan/patron_nissan/defecto_patron_2.png'/>
+                        <Image id='defecto_patron_3' src='images/nissan/patron_nissan/defecto_patron_3.png'/>
+                        <Image id='defecto_patron_4' src='images/nissan/patron_nissan/defecto_patron_4.png'/>
+                        <Image id='defecto_patron_5' src='images/nissan/patron_nissan/defecto_patron_5.png'/>
+                        <Image id='defecto_patron_6' src='images/nissan/patron_nissan/defecto_patron_6.png'/>
+                        <Image id='defecto_patron_7' src='images/nissan/patron_nissan/defecto_patron_7.png'/>
+                        <Image id='defecto_patron_8' src='images/nissan/patron_nissan/defecto_patron_8.png'/>
+                        <Image id='defecto_patron_9' src='images/nissan/patron_nissan/defecto_patron_9.png'/>
+                        <Image id='resultado_patron_ok' src='images/nissan/patron_nissan/resultado_patron_ok.png'/>
+                        <Image id='resultado_patron_nok' src='images/nissan/patron_nissan/resultado_patron_nok.png'/>
+		</Schema>
+		<Table id="tabladefectospatron" name="Defectos Disco Patrón" position="[55, 2.5]" size="[42.5, 80]" rolling="false" length="10000" transpose="false" lifo="false">
+		    <ColumnIndex name="Defecto" xId="defecto_numero_patron"/>
+			<ColumnData name="Tipo" yId="defecto_tipo_patron"/>
+			<ColumnData name="Localización" yId="defecto_zona_patron"/>
+			<ColumnData name="Diámetro" yId="defecto_diametro_patron"/>
+			<ColumnData name="Profundidad" yId="defecto_profundidad_patron"/>
+			<ColumnData name="Resultado" yId="defecto_resultado_patron"/>
+			<ColumnData name="Patrón" yId="defecto_marcado_patron"/>
+		</Table>
+	</Sheet>
+
+	<Sheet name="Logs">
+	    <Log id="logoperario" name="Logs" position="[2.5, 2.5]" size="[95, 95]" length="10000">
+		    <Register id="log_error_operario" type="error" showDialog="true"/>
+			<Register id="log_warning_operario" type="warning" showDialog="true"/>
+			<Register id="log_status_operario" type="status" showDialog="false"/>
+		</Log>
+	</Sheet>
+    <Sheet name="Acciones Maquina">
+	    <Schema id='actions' name='acciones' displayName="true" position='[1.5, 1.5]' width='90' maxHeight="90">
+			<Button name="Reiniciar sensores" id="botonMatarCore" position="[33.5, 45]" size="[25, 39]"/>
+		</Schema>
+	</Sheet>
+</DSIremoteInterfaceClient>

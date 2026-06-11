@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sensor>
+	<Type>LinearAtSensor</Type>
+	<Name>SensorAT1</Name>
+	<Id>4</Id>
+    <BinPath>/opt/cvb/drivers/GenICam.vin</BinPath>
+    <BinPort>4</BinPort>
+	<Serial>21512597</Serial>
+    <SettingsAtFolder>/home/developer/CommonLibs/17-AtSensor/LinearAtSensor/</SettingsAtFolder>
+    <TurnResolution>5000</TurnResolution>
+    <Standoff x="0" y="0" z="106"/>
+	<SaveData save_raw="true"  save_points="true" path="/home/developer/Desktop/results/" file_format="dd-MM-yyyy_hh.mm.ss.zzz"/>
+</Sensor>
+

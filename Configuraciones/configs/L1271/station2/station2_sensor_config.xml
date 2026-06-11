@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sensor>
+	<Type>SpinAtSensor</Type>
+	<Name>SensorAT2</Name>
+	<Id>1</Id>
+    <BinPath>/opt/cvb/drivers/GenICam.vin</BinPath>
+    <BinPort>1</BinPort>
+	<Serial>21312016</Serial>
+    <SettingsAtFolder>/opt/dsi/configs/L1271/station2/</SettingsAtFolder>
+    <TurnResolution>5000</TurnResolution>
+    <Standoff x="0" y="0" z="-106"/>
+	<SaveData save_raw="false"  save_points="false" path="/home/nissan/data/" file_format="dd-MM-yyyy_hh.mm.ss.zzz"/>
+</Sensor>

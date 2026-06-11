@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RemoteInterfaceNissan</class>
+ <widget class="QDialog" name="RemoteInterfaceNissan">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1005</width>
+    <height>668</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>RemoteInterfaceNissan</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QPlainTextEdit" name="xmlMessagePlainText">
+     <property name="plainText">
+      <string>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+&lt;!-- Esto es un ejemplo de mensaje que se manda desde la máquina NissanCore al servidor de RemoteInterface via TCP, puerto 8765 --&gt;
+&lt;!-- IMPORTANTE: este mensaje se debe construir sin interponer un '\n'. Al final del mensaje se debe colocar un '\n'. --&gt;
+&lt;!-- Este mensaje se puede mandar desde C++ como: emit instanciaClienteTCP-&gt;sg_sendRequest(xmlMessageQString.toUtf8()); --&gt;
+&lt;NissanCoreMessage&gt;
+	&lt;!-- Para que RemoteInterface procese un nuevo disco le han de llegar dos &lt;Disk&gt;, con el mismo id, de &lt;NissanCoreMessage&gt; diferentes. --&gt;
+	&lt;Disk id='1' datetime='2020-03-11 14:17:00' repeated='false' ok='false' reference='43206 6RNDA-00'&gt;
+		&lt;Defect type='Poro' zone='Pista CAR' diameter='1.234' depth='3.21' limitcontrol='false'/&gt;
+		&lt;Defect type='Nebulosa' zone='Pista CAB' diameter='1.234' depth='3.21' limitcontrol='true'/&gt;
+		&lt;Defect type='Ventana' zone='Ventana Exterior' diameter='-' depth='-' limitcontrol='false'/&gt;
+		&lt;!-- Cada medida debe tener un nombre único --&gt;
+		&lt;Measurement name='Taladro 1' tolinferior='50' tolsuperior='150' nominal='100' value='98'/&gt;
+		&lt;Measurement name='Taladro 2' tolinferior='50' tolsuperior='150' nominal='100' value='98'/&gt;
+	&lt;/Disk&gt;
+
+	&lt;!-- Hay que mandar un reset='true' cuando el id de Disk vuelve a contar desde cero --&gt;
+	&lt;State reset='false'/&gt;
+	
+&lt;!--
+	&lt;NewLot name='lote7' reference='43206 6RNDA-00'/&gt;
+--&gt;
+&lt;!--
+	&lt;Log type='error'&gt; 
+		La máquina 1 -  se rompe.
+	&lt;/Log&gt;
+--&gt;
+
+&lt;!-- 	CurrentCriterions se debe mandar cuando la máquina NissanCore recibe un mensaje con &lt;RequestCurrentCriterions&gt; (ver &quot;RequestCurrentCriterions ejemplo.xml&quot;)
+	Cada máquina Nissan Core puede mandar los &lt;Zone&gt; que considere, pero entre todos los Nissan Core se deben mandar todos los &lt;Zone&gt;
+	&lt;CurrentCriterions&gt;
+		&lt;Zone name='Pista CAR' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Pista CAB' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Diámetro Pista' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Canal CAR' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Canal CAB' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Diámetro Gorro Externo' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Diámetro Gorro Interno' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Apoyo CAR' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Apoyo CAB' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Diámetro Guía' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Taladro' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Ventana Exterior' enabled='true' diameter='1.23' depth='1.23' /&gt;
+		&lt;Zone name='Ventana Interior' enabled='true' diameter='1.23' depth='1.23' /&gt;
+	&lt;/CurrentCriterions&gt;
+--&gt;
+
+&lt;!-- TODO &lt;Pattern&gt; --&gt;
+
+	&lt;!-- Prohibido mandar más de un Disk, State, Log o Pattern... --&gt;
+	&lt;!-- Prohibido tener id='-1' en Disk --&gt;
+&lt;/NissanCoreMessage&gt;
+
+&lt;!-- Opciones de type en &lt;Defect&gt;
+Poro
+Nebulosa
+Ventana
+Rotura
+--&gt;
+
+&lt;!-- Opciones de zone en &lt;Defect&gt;
+Pista CAR
+Pista CAB
+Diámetro Pista
+Canal CAR
+Canal CAB
+Diámetro Gorro Externo
+Diámetro Gorro Interno
+Apoyo CAR
+Apoyo CAB
+Diámetro Guía
+Taladro
+Ventana Exterior
+Ventana Interior
+--&gt;
+
+&lt;!-- Opciones de type en &lt;Log&gt; (con error salta un popup, se puede desactivar esto)
+error
+warning
+status
+--&gt;
+</string>
+     </property>
+     <property name="placeholderText">
+      <string/>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="tcpSendMessage">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="text">
+      <string>Mandar Mensaje TCP desde cliente simulado</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="label_3">
+     <property name="text">
+      <string>Abre un navegador y vete a 127.0.0.1:8080.
+Usuario 'operario' sin contraseña.
+Si mandas mensajes XML a la dirección de este servidor se verán nuevos discos añadidos.
+Cuando se selecciona un disco se pueden visualizar sus defectos en la tabla y en las imágenes.</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources/>
+ <connections/>
+</ui>

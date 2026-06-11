@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Motor>
+    <Type>PluginModbusMotorNissan</Type>
+    <MotorsConfigPath>/opt/dsi/configs/L1243/station2/motor_config</MotorsConfigPath>
+    <Motor>motor_y</Motor>
+    <Motor>motor_z</Motor>
+    <Motor>motor_r</Motor>
+    
+    <StatusRegister>1</StatusRegister>
+    <StatusBit_InPosition>10</StatusBit_InPosition>
+    <StatusBit_Ack>11</StatusBit_Ack>
+            
+    <OrderRegister>19</OrderRegister>
+    <OrderBit_Goto>9</OrderBit_Goto>
+    <OrderBit_Turn>10</OrderBit_Turn>
+    
+</Motor>

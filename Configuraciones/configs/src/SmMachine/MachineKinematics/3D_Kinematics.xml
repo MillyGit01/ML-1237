@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SmKinematics>
+    <SmNode name="World">
+        <SmNode name="XYZR">
+            <Tx name="translationX"/>
+            <SmNode name="YZR">
+                <Ty name="translationY"/>
+                <SmNode name="ZR">
+                    <Tz name="translationZ"/>
+                    <SmNode name="R">
+                        <Rz name = "rotation"/>
+                        <SmNode name = "Sensor"/>
+                    </SmNode>
+                </SmNode>
+            </SmNode>  
+        </SmNode>
+    </SmNode>
+            
+    <SensorLink sensorId="1" nodeName = "Sensor"/>
+    
+    <MotorLink  motorId ="1" transformName="translationX"/>
+    <MotorLink  motorId ="2" transformName="translationY"/>
+    <MotorLink  motorId ="3" transformName="translationZ"/>
+    <MotorLink  motorId ="4" transformName="rotation"/>
+    
+</SmKinematics>
+

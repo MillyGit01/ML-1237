@@ -1,0 +1,50 @@
+/* CSS para ayudar a la tabla traspuesta */
+.titulo-traspuesta {
+    border-bottom:1px solid rgb(221,221,221);
+}
+.cuerpoTabla {
+	white-space: nowrap;
+}
+.cuerpoTabla table * {
+	background-color: white;
+}
+.columna {
+    float: left;
+    flex: 0 0 auto;
+}
+.corredera .columna:nth-child(odd) *{
+	background-color:#eee;
+}
+
+.columna table {
+	border-left:none;
+}
+
+.corredera {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.columnaCabecera {
+	border-top:none;
+    border-right:none;
+    height:100%
+}
+.columnaRegistro {
+	border-top:none;
+    height:100%;
+}
+
+.filaInteractive:hover {
+    cursor: pointer;
+    filter: brightness(85%);
+}
+
+.columnaInteractive:hover {
+    cursor: pointer;
+    filter: brightness(85%);
+}
+
+.interactivoSeleccionado {
+    filter: brightness(70%) !important;
+}

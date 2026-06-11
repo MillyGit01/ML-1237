@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SmKinematics>
+    
+    <SmNode name="World">
+        <SmNode name="MachineOrigin">
+            <Tx name = "Txcalib1">300</Tx>
+            <Tz name = "Tzcalib2">150</Tz>
+            <SmNode name="Tranlations">
+                <Tx name="TranslationSensorX" relativeMin= "-200" relativeMax= "0"> 0 </Tx>
+                <Tz name="TranslationSensorZ" relativeMin= "0" relativeMax= "50">0</Tz>
+                <SmNode name= "SensorPivot">
+                    <Tx>0</Tx>
+                    <Tz name="Tzcalib3">-150</Tz>
+                    <Ry name = "RotationSensor">0</Ry>
+                        <SmNode name="SensorZero"> 
+                            <Tz name="Tzcalib4">106</Tz>
+                                <SmNode name= "Sensor"/>
+                        </SmNode>
+                </SmNode>
+            </SmNode>
+        </SmNode>
+    </SmNode>
+    
+    
+    <SmNodeLink source="Sensor"   name = "SensorLink" attachSensor="1" />
+    
+    <SmTransformLink source= "TranslationSensorX" name = "MotorXLink" attachMotor="1"/>
+    <SmTransformLink source= "TranslationSensorZ" name = "MotorZLink" attachMotor="2"/>
+    <SmTransformLink source= "RotationSensor" name = "MotorRLink" attachMotor="3"/>
+    
+    
+    <SmTransformLink source= "Txcalib1" name = "calibration1"/>
+    <SmTransformLink source= "Tzcalib2" name = "calibration2"/>
+    <SmTransformLink source= "Tzcalib3" name = "calibration3"/>
+    <SmTransformLink source= "Tzcalib4" name = "calibration4"/>
+    
+    
+</SmKinematics>
+

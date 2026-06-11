@@ -1,0 +1,5 @@
+ 
+server.crt y server.key son archivos en blanco
+Están así para que funcione el servidor en HTTP. 
+En el archivo de configuración escribimos las correspondientes rutas en <CertificatePath> y <PrivateKeyPath>
+Si se desea configurar el servidor en HTTPS habrá que seguir el manual para generar adecuadamente server.crt y server.key

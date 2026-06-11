@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Motor id ="2" name="Station1_Z" type="Translation">
+    <MinPosition>0</MinPosition>
+    <MaxPosition>50</MaxPosition>
+    <ZeroOffset>0</ZeroOffset>
+    <InvertOrder>false</InvertOrder>
+    <MaxSpeed>100</MaxSpeed>
+    <MaxAccel>100</MaxAccel>
+    <PositionRegister>26</PositionRegister>
+    <SpeedRegister>28</SpeedRegister>
+    <AccelRegister>30</AccelRegister>
+    <GetPositionRegister>15</GetPositionRegister>
+</Motor>

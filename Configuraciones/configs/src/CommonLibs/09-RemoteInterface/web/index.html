@@ -1,0 +1,142 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>DSIplus Remote Interface</title>
+	<!--Carga de W3.CSS + Iconos de FontAwesome (ya no son necesarios)...-->
+	<link rel="stylesheet" href="css/w3.css">
+	<!--<link rel="stylesheet" href="css/FontAwesome/all.min.css">-->
+
+	<!--Cargamos nuestros estilos-->
+	<link rel="stylesheet" type="text/css" href="css/Tabla.css" />
+	<link rel="stylesheet" type="text/css" href="css/Schema.css" />
+	<link rel="stylesheet" type="text/css" href="css/RemoteInterface.css" />
+
+	<!--Icono de CIN para la miniatura en la pestaña-->
+	<link rel="shortcut icon" type="image/png" href="/images/CIN icon.png"/>
+
+	<!--Librería Plotly para las gráficas-->
+	<script language="javascript" type="text/javascript" src="javascript/plotly.min.js"></script>
+
+	<!--Carga de scripts de RemoteInterface-->
+	<script language="javascript" type="text/javascript" src="RemoteInterfaceConfig.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/RemoteInterface.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/RemoteInterfaceControl.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/RemoteInterfaceLogin.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/RemoteInterfaceMsgProcessing.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/RemoteInterfaceRicParser.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/RemoteInterfaceTranslator.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Bloque.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Señal.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/InteractiveTable.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Tabla/Tabla.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Tabla/Columna.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/Part.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/Button.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/ButtonImg.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/CheckBox.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/ComboBox.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/Data.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/Input.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/Joystick.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/Image.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/ProgressBar.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/RadioButtons.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/Schema.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/Slider.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/SpinBox.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/Text.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Schema/TextData.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Log/Log.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Log/ModalLogError.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Log/ModalLogStatus.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Log/ModalLogWarning.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Log/Register.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Grafica/Grafica.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Grafica/GraficaXY.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Grafica/Linea.js"></script>
+	<script language="javascript" type="text/javascript" src="javascript/Grafica/LineaXY.js"></script>
+
+
+</head>
+<body>
+	<div class="container">
+		<div class="box barra-superior">
+			<div id="header" class="w3-bar"></div>
+			<div id="navigation" class="w3-bar w3-light-grey"></div>	
+		</div>
+		<div class="box contenido-interfaz">
+			<div id='RemoteInterface'></div>
+		</div>
+		<div id="barra-inferior" class="box"></div>
+	</div>
+
+
+	<!--PUNTO DE ENTRADA-->
+	<script>
+		const traductor = new RemoteInterfaceTranslator();
+		//traductor.currentLang = "en"; //si queremos otra lengua
+		traductor.InitTranslator();
+		const t = setInterval(()=>{
+			//esperamos a que se carguen los textos del traductor antes de lanzar la Interfaz
+			if (traductor.ready) {
+				clearInterval(t);
+				InitRemoteInterface();
+			}
+		}, 10);
+	</script>
+	<script>
+		//funciones auxiliares de navegacion en el html descrito por tag HTML del .ric
+		//se meten aquí para que puedan ejecutarse
+		function openTab(hoja) {
+			const tabs = document.getElementsByClassName("tab");
+			//esconde la hoja y quita el boton destacado  
+			for (let i = 0; i < tabs.length; i++) {
+			tabs[i].style.display = "none";
+			const nBoton = i;
+			const idBoton = 'btnHoja ' + nBoton;
+			const boton = document.getElementById(idBoton);
+			boton.classList.remove("w3-white");
+			}
+
+			document.getElementById(hoja).style.display = "block";  
+
+			//resalta el botón de la hoja actual
+			const idBoton = 'btn' + hoja;
+			const boton = document.getElementById(idBoton);
+			boton.classList.add("w3-white")
+
+			//lanza evento de resize por si acaso...
+			window.dispatchEvent(new Event('resize'));
+		}
+
+		//util para reajustar todos los elementos
+		document.body.onresize = function () {
+			//reajustamos graficasXY
+			for (let i = 0; i < objetosGraficaXY.length; i++) {
+				const objetoGraficaXY = objetosGraficaXY[i];
+				objetoGraficaXY.reajustarGraficaXY();
+			}
+
+			//reajustamos tablasXY
+			for (let i = 0; i < objetosTablaXY.length; i++) {
+				const objetoTablaXY = objetosTablaXY[i];
+				objetoTablaXY.reajustarTablaXY();
+			}
+
+			//reajustamos schemas
+			for (let i = 0; i < objetosSchema.length; i++) {
+				const objetoSchema = objetosSchema[i];
+				objetoSchema.reajustarSchema(htmlDefined);
+			}
+
+			//reajustamos tablas
+			for (let i = 0; i < objetosTabla.length; i++) {
+				const objetoTabla = objetosTabla[i];
+				objetoTabla.reajustarTabla(htmlDefined);
+			}
+		}
+	</script>
+
+</body>
+</html>

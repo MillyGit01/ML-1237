@@ -1,0 +1,12 @@
+#ifndef DPIHOLEMETER_GLOBAL_H
+#define DPIHOLEMETER_GLOBAL_H
+
+#include <QtCore/qglobal.h>
+
+#if defined(DPIHOLEMETER_LIBRARY)
+#  define DPIHOLEMETER_EXPORT Q_DECL_EXPORT
+#else
+#  define DPIHOLEMETER_EXPORT Q_DECL_IMPORT
+#endif
+
+#endif // DPIHOLEMETER_GLOBAL_H

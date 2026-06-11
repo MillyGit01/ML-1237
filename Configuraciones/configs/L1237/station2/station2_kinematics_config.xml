@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SmKinematics>
+    <MachineIKinematics>
+        <PluginPath>/usr/local/lib/dsi/smmachine/kinematics/</PluginPath>
+        <Type>IkNissan</Type>
+    </MachineIKinematics>
+    <SmNode name="World">
+        <SmNode name="MovementsOrigin">
+	    <Tx name = "Txcalib1">1.7</Tx>
+	    <Tz name = "Tzcalib2">191.1</Tz>
+	    <SmNode name="Translations">
+	        <Tx name="TranslationSensorX">0</Tx>
+            <Tz name="TranslationSensorZ">0</Tz>
+            <SmNode name="RotationOrigin">
+                <Ry name="RotationSensor"/>
+                <SmNode name= "SensorOrigin">
+                    <Tz name="Tzcalib3">-39.4</Tz>
+                    <SmNode name="Sensor">
+                    </SmNode>
+                </SmNode>
+            </SmNode>
+	    </SmNode>
+	</SmNode>
+    </SmNode>
+
+    <SmNodeLink source="Sensor"   name = "SensorLink" attachSensor="1"/>
+
+    <SmTransformLink source= "TranslationSensorX" name= "MotorXLink" attachMotor="1" motorPosInvert ="false"/>
+    <SmTransformLink source= "TranslationSensorZ" name= "MotorZLink" attachMotor="2" motorPosInvert ="true"/>
+    <SmTransformLink source= "RotationSensor" name ="MotorRLink" attachMotor="3" motorPosInvert ="true"/>
+
+
+    <SmTransformLink source= "Txcalib1" name = "calibration1"/>
+    <SmTransformLink source= "Tzcalib2" name = "calibration2"/>
+    <SmTransformLink source= "Tzcalib3" name = "calibration3"/>
+</SmKinematics>
+

@@ -1,0 +1,6 @@
+debug*
+release*
+Makefile
+.user*
+.directory
+*.user*

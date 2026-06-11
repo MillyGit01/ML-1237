@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sensor>
+	<Type>SpinAtSensor</Type>
+	<Name>SensorAT1</Name>
+	<Id>1</Id>
+    <BinPath>/opt/cvb/drivers/GenICam.vin</BinPath>
+    <BinPort>0</BinPort>
+	<Serial>21311686</Serial>
+	<!--Serial>21614654</Serial-->
+    <SettingsAtFolder>/home/developer/Projects/tmp</SettingsAtFolder>
+    <TurnResolution>5000</TurnResolution>
+    <Standoff x="0" y="0" z="106"/>
+	<SaveData save_raw="false"  save_points="false" path="/home/developer/Projects/tmp/" file_format="dd-MM-yyyy_hh.mm.ss.zzz"/>
+</Sensor>
+

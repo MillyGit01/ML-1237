@@ -1,0 +1,164 @@
+<DSIremoteInterfaceClient
+xmlns="https://www.cinsystems.es"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="https://www.cinsystems.es/xml ricValidator.xsd">
+	<Header clientLogo="/images/nissanLogo.png" cinLogo="/images/CIN icon.png">Administrador</Header>
+	<BackgroundImage path="images/CIN background 10.png" mosaic="false"/>
+
+	<Sheet name="Histórico Visualización">
+	    <Table id="tablaloteshist" name="Lotes" position="[2.5, 2.5]" size="[45, 25]" rolling="false" length="10000" transpose="false" lifo="false">
+		    <ColumnIndex name="Id" xId="lote_id" hidden="true"/>
+			<ColumnData name="Lote" yId="lote_nombre"/>
+			<ColumnData name="Fecha Inicio" yId="lote_fecha_inicio"/>
+			<ColumnData name="Fecha Fin" yId="lote_fecha_fin"/>
+			<!-- Ya veremos qué columnas añadir por aquí: Número de discos defectuosos, producidos, etc... Que describa bien a primera vista el lote...-->
+		</Table>
+		<Table id="tabladiscoshist" name="Discos" position="[2.5, 30]" size="[45, 67.5]" rolling="false" length="10000" transpose="false" lifo="false">
+		    <ColumnIndex name="Id" xId="part_id_hist" hidden="true"/>
+			<ColumnData name="Disco" yId="part_numero_hist"/>
+			<ColumnData name="Hora" yId="part_datetime_hist"/>
+			<ColumnData name="Referencia" yId="part_referencia_hist"/>
+			<ColumnData name="Resultado" yId="part_resultado_hist"/>
+			<ColumnData name="Repetido" yId="part_repetido_hist"/>
+			<ColumnData name="Abortado" yId="part_abortado_hist"/>
+		</Table>
+
+        <Schema id='schema1hist' name='Defectos Disco #- (Pista Sup)' draw="images/nissan/img0.png" displayName="true" position='[48.5, 19]' width='24' maxHeight="31">
+                        <Image id='img0_CaraAmarreRueda' src='images/nissan/img0_CaraAmarreRueda.png'/>
+                        <Image id='img0_DiametroEncaste' src='images/nissan/img0_DiametroEncaste.png'/>
+                        <Image id='img0_DiametroExterno' src='images/nissan/img0_DiametroExterno.png'/>
+                        <Image id='img0_ExteriorSombrero' src='images/nissan/img0_ExteriorSombrero.png'/>
+                        <Image id='img0_Judder' src='images/nissan/img0_Judder.png'/>
+                        <Image id='img0_PistaSuperior' src='images/nissan/img0_PistaSuperior.png'/>
+                </Schema>
+
+        <Schema id='schema2hist' name='Defectos Disco #- (Pista Inf)' draw="images/nissan/img1.png" displayName="true" position='[74.5, 19]' width='24' maxHeight="31">
+                        <Image id='img1_Bruto' src='images/nissan/img1_Bruto.png'/>
+                        <Image id='img1_CaraAmarreCubo' src='images/nissan/img1_CaraAmarreCubo.png'/>
+                        <Image id='img1_DiametroEncaste' src='images/nissan/img1_DiametroEncaste.png'/>
+                        <Image id='img1_DiametroExterno' src='images/nissan/img1_DiametroExterno.png'/>
+                        <Image id='img1_DiametroInteriorPista' src='images/nissan/img1_DiametroInteriorPista.png'/>
+                        <Image id='img1_DiametroInteriorSombrero' src='images/nissan/img1_DiametroInteriorSombrero.png'/>
+                        <Image id='img1_PistaInferior' src='images/nissan/img1_PistaInferior.png'/>
+		</Schema>
+
+        <!--Schema id='schema3hist' name='Mediciones Disco #-' draw="images/nissan/img2.png" displayName="true" position='[52.5, 63.5]' width='45' maxHeight="30"></Schema-->
+
+        <Table id="tabladefectoshist" name="Defectos Disco #" position="[48.5, 51.5]" size="[50, 47.5]" rolling="false" length="100" transpose="false" lifo="false">
+		    <ColumnIndex name="Defecto" xId="defecto_numero_hist"/>
+			<ColumnData name="Tipo" yId="defecto_tipo_hist"/>
+			<ColumnData name="Localización" yId="defecto_zona_hist"/>
+			<ColumnData name="Diámetro" yId="defecto_diametro_hist"/>
+			<ColumnData name="Profundidad" yId="defecto_profundidad_hist"/>
+			<ColumnData name="Resultado" yId="defecto_resultado_hist"/>
+		</Table>
+
+        <!--Table id="tablamedidashist" name="Medidas Disco #" position="[52.5, 67.5]" size="[45, 30]" rolling="false" length="100" transpose="false" lifo="false">
+		    <ColumnIndex name="Medida" xId="medida_nombre_hist"/>
+			<ColumnData name="Tolerancia Inferior" yId="medida_tol_inferior_hist"/>
+			<ColumnData name="Tolerancia Superior" yId="medida_tol_superior_hist"/>
+			<ColumnData name="Nominal" yId="medida_nominal_hist"/>
+			<ColumnData name="Valor" yId="medida_valor_hist"/>
+			<ColumnData name="Resultado" yId="medida_resultado_hist"/>
+		</Table-->
+
+	</Sheet>
+
+    <!--Sheet name="Histórico Defectos"></Sheet-->
+
+        <Sheet name="Histórico Discos Patrón">
+                <Table id="tabladiscospatronhist" name="Discos Patrón" position="[2.5, 2.5]" size="[45, 25]" rolling="false" length="10000" transpose="false" lifo="false">
+				    <ColumnIndex name="Id" xId="part_patron_id_hist" hidden="true"/>
+					<ColumnData name="Hora" yId="part_patron_datetime_hist"/>
+					<ColumnData name="Descripción" yId="part_patron_description_hist"/>
+                </Table>
+
+                <Table id="tabladefectospatronhist" name="Defectos Disco Patrón" position="[2.5, 30]" size="[45, 67.5]" rolling="false" length="10000" transpose="false" lifo="false">
+				        <ColumnIndex name="Defecto" xId="defecto_numero_patron_hist"/>
+						<ColumnData name="Tipo" yId="defecto_tipo_patron_hist"/>
+						<ColumnData name="Localización" yId="defecto_zona_patron_hist"/>
+						<ColumnData name="Diámetro" yId="defecto_diametro_patron_hist"/>
+						<ColumnData name="Profundidad" yId="defecto_profundidad_patron_hist"/>
+						<ColumnData name="Resultado" yId="defecto_resultado_patron_hist"/>
+                </Table>
+
+                <Schema id='schemapatronhist' name='Disco Patrón' draw="images/nissan/patron_nissan/disco_patron.png" displayName="true" position='[50, 2.5]' width='47.5' maxHeight="90">
+                    <Image id='defecto_patron_0' src='images/nissan/patron_nissan/defecto_patron_0.png'/>
+                    <Image id='defecto_patron_1' src='images/nissan/patron_nissan/defecto_patron_1.png'/>
+                    <Image id='defecto_patron_2' src='images/nissan/patron_nissan/defecto_patron_2.png'/>
+                    <Image id='defecto_patron_3' src='images/nissan/patron_nissan/defecto_patron_3.png'/>
+                    <Image id='defecto_patron_4' src='images/nissan/patron_nissan/defecto_patron_4.png'/>
+                    <Image id='defecto_patron_5' src='images/nissan/patron_nissan/defecto_patron_5.png'/>
+                    <Image id='defecto_patron_6' src='images/nissan/patron_nissan/defecto_patron_6.png'/>
+                    <Image id='defecto_patron_7' src='images/nissan/patron_nissan/defecto_patron_7.png'/>
+                    <Image id='defecto_patron_8' src='images/nissan/patron_nissan/defecto_patron_8.png'/>
+                    <Image id='defecto_patron_9' src='images/nissan/patron_nissan/defecto_patron_9.png'/>
+                    <Image id='resultado_patron_ok' src='images/nissan/patron_nissan/resultado_patron_ok.png'/>
+                    <Image id='resultado_patron_nok' src='images/nissan/patron_nissan/resultado_patron_nok.png'/>
+                </Schema>
+        </Sheet>
+
+	<Sheet name="Configurar Zonas">
+		<Schema id="configuracionZonas" name="Configuración de Zonas de Escaneo" displayName="false" position="[2.5, 2.5]" width="95" maxHeight="95">
+<!--
+			<TextData name="" id="S11" position="[40,17]" size="[5,5]" />
+			
+			<Input name="Presión [atm]" id="inputPresion" position="[85,50]" size="[14,6]"/>
+			<Button name="MARCHA" id="botonMarcha" position="[70, 6]" size="[14, 8]"/>
+-->
+			<Text position="[5, 5]" angle="0" value="Habilite las zonas que desee escanear, y configure sus parámetros." />
+
+			<Text position="[5, 10]" angle="0" value="Zona"/>
+			<Text position="[25, 10]" angle="0" value="Diámetro Máx. [mm]"/>
+			<Text position="[40, 10]" angle="0" value="Profundidad Máx. [mm]"/>
+
+                        <CheckBox name="Diámetro Externo" id="checkBoxDiametroExterno" position="[5, 15]" size="[14,6]"/>
+                        <CheckBox name="Pista Superior" id="checkBoxPistaSuperior" position="[5, 19]" size="[14,6]"/>
+                        <CheckBox name="Judder" id="checkBoxJudder" position="[5, 23]" size="[14,6]"/>
+                        <CheckBox name="Exterior Sombrero" id="checkBoxExteriorSombrero" position="[5, 27]" size="[14,6]"/>
+                        <CheckBox name="Cara Amarre Rueda" id="checkBoxCaraAmarreRueda" position="[5, 31]" size="[14,6]"/>
+                        <CheckBox name="Diámetro Encaste" id="checkBoxDiametroEncaste" position="[5, 35]" size="[14,6]"/>
+                        <CheckBox name="Pista Inferior" id="checkBoxPistaInferior" position="[5, 39]" size="[14,6]"/>
+                        <CheckBox name="Diámetro Interior Sombrero" id="checkBoxDiametroInteriorSombrero" position="[5, 43]" size="[14,6]"/>
+                        <CheckBox name="Diámetro Interior Pista" id="checkBoxDiametroInteriorPista" position="[5, 47]" size="[14,6]"/>
+                        <CheckBox name="Bruto" id="checkBoxBruto" position="[5, 51]" size="[14,6]"/>
+                        <CheckBox name="Cara Amarre Cubo" id="checkBoxCaraAmarreCubo" position="[5, 55]" size="[14,6]"/>
+
+                        <Input name="" id="inputDiametroExterno_diameter" position="[25, 15]" size="[8,3]"/>
+                        <Input name="" id="inputPistaSuperior_diameter" position="[25, 19]" size="[8,3]"/>
+                        <Input name="" id="inputJudder_diameter" position="[25, 23]" size="[8,3]"/>
+                        <Input name="" id="inputExteriorSombrero_diameter" position="[25, 27]" size="[8,3]"/>
+                        <Input name="" id="inputCaraAmarreRueda_diameter" position="[25, 31]" size="[8,3]"/>
+                        <Input name="" id="inputDiametroEncaste_diameter" position="[25, 35]" size="[8,3]"/>
+                        <Input name="" id="inputPistaInferior_diameter" position="[25, 39]" size="[8,3]"/>
+                        <Input name="" id="inputDiametroInteriorSombrero_diameter" position="[25, 43]" size="[8,3]"/>
+                        <Input name="" id="inputDiametroInteriorPista_diameter" position="[25, 47]" size="[8,3]"/>
+                        <Input name="" id="inputBruto_diameter" position="[25, 51]" size="[8,3]"/>
+                        <Input name="" id="inputCaraAmarreCubo_diameter" position="[25, 55]" size="[8,3]"/>
+
+                        <Input name="" id="inputDiametroExterno_depth" position="[40, 15]" size="[8,3]"/>
+                        <Input name="" id="inputPistaSuperior_depth" position="[40, 19]" size="[8,3]"/>
+                        <Input name="" id="inputJudder_depth" position="[40, 23]" size="[8,3]"/>
+                        <Input name="" id="inputExteriorSombrero_depth" position="[40, 27]" size="[8,3]"/>
+                        <Input name="" id="inputCaraAmarreRueda_depth" position="[40, 31]" size="[8,3]"/>
+                        <Input name="" id="inputDiametroEncaste_depth" position="[40, 35]" size="[8,3]"/>
+                        <Input name="" id="inputPistaInferior_depth" position="[40, 39]" size="[8,3]"/>
+                        <Input name="" id="inputDiametroInteriorSombrero_depth" position="[40, 43]" size="[8,3]"/>
+                        <Input name="" id="inputDiametroInteriorPista_depth" position="[40, 47]" size="[8,3]"/>
+                        <Input name="" id="inputBruto_depth" position="[40, 51]" size="[8,3]"/>
+                        <Input name="" id="inputCaraAmarreCubo_depth" position="[40, 55]" size="[8,3]"/>
+
+			<Button name="ACTUALIZAR" id="botonActualizar" position="[60, 15]" size="[25, 10]"/>
+			<Button name="DESCARTAR CAMBIOS" id="botonDescartarCambios" position="[60, 30]" size="[25, 10]"/>
+
+		</Schema>
+	</Sheet>
+
+	<Sheet name="Logs">
+	    <Log id="logadmin" name="Logs" position="[2.5, 2.5]" size="[95, 95]" length="10000">
+		    <Register id="log_error_admin" type="error" showDialog="true"/>
+			<Register id="log_warning_admin" type="warning" showDialog="true"/>
+			<Register id="log_status_admin" type="status" showDialog="false"/>
+		</Log>
+	</Sheet>
+</DSIremoteInterfaceClient>

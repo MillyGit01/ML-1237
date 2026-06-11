@@ -1,0 +1,1 @@
+Conjunto de clases creadas por Jorge para SmartMeasurement. Se añaden a las CommonLibs para su uso en distintos proyectos.

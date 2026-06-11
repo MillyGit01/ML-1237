@@ -1,0 +1,12 @@
+#ifndef ACTIONWAIT_GLOBAL_H
+#define ACTIONWAIT_GLOBAL_H
+
+#include <QtCore/qglobal.h>
+
+#if defined(ACTIONWAIT_LIBRARY)
+	#define ACTIONWAIT_EXPORT Q_DECL_EXPORT
+#else
+	#define ACTIONWAIT_EXPORT Q_DECL_IMPORT
+#endif
+
+#endif // ACTIONWAIT_GLOBAL_H

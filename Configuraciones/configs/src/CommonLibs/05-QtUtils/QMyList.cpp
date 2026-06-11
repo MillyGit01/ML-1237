@@ -1,0 +1,2 @@
+#include "QMyList.h"
+
